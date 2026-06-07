@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <!-- Character encoding (supports all languages and symbols) -->
+    <meta charset="UTF-8">
+
+    <!-- Makes the page responsive on mobile devices -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Browser tab title -->
+    <title>Advanced Voice Recorder</title>
+
+    <style>
+
+        /* ==========================
+           GLOBAL RESET
+           Removes default browser spacing
+        ========================== */
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        /* ==========================
+           PAGE LAYOUT
+           Centers the application
+        ========================== */
+        body{
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:#f4f7fb;
+            font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding:20px;
+        }
+
+        /* ==========================
+           MAIN APPLICATION CARD
+        ========================== */
+        .container{
+            width:100%;
+            max-width:850px;
+            background:#ffffff;
+            border-radius:18px;
+            padding:35px;
+            box-shadow:
+                0 10px 25px rgba(0,0,0,.08),
+                0 2px 8px rgba(0,0,0,.05);
+        }
+
+        /* ==========================
+           HEADER SECTION
+        ========================== */
+        .header{
+            text-align:center;
+            margin-bottom:30px;
+        }
+
+        /* Microphone icon circle */
+        .logo{
+            width:70px;
+            height:70px;
+            border-radius:50%;
+            background:#0d6efd;
+            color:white;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            margin:auto;
+            font-size:30px;
+            margin-bottom:15px;
+        }
+
+        /* Main heading */
+        .header h1{
+            color:#1f2937;
+            font-size:30px;
+            margin-bottom:8px;
+        }
+
+        /* Small description */
+        .header p{
+            color:#6b7280;
+            font-size:15px;
+        }
+
+        /* ==========================
+           STATUS DISPLAY
+        ========================== */
+        .status{
+            text-align:center;
+            padding:12px;
+            background:#eef4ff;
+            border-radius:10px;
+            margin-bottom:25px;
+            color:#0d6efd;
+            font-weight:600;
+        }
+
+        /* Applied while recording */
+        .recording{
+            background:#fff1f2;
+            color:#dc2626;
+        }
+
+        /* ==========================
+           BUTTON SECTION
+        ========================== */
+        .buttons{
+            display:flex;
+            justify-content:center;
+            gap:15px;
+            margin-bottom:25px;
+        }
+
+        /* Shared button styling */
+        button{
+            border:none;
+            padding:14px 30px;
+            border-radius:10px;
+            font-size:15px;
+            font-weight:600;
+            cursor:pointer;
+            transition:.3s;
+        }
+
+        /* Hover animation */
+        button:hover{
+            transform:translateY(-2px);
+        }
+
+        /* Disabled button appearance */
+        button:disabled{
+            opacity:.5;
+            cursor:not-allowed;
+        }
+
+        /* Start button */
+        #startBtn{
+            background:#0d6efd;
+            color:white;
+        }
+
+        /* Stop button */
+        #stopBtn{
+            background:#dc3545;
+            color:white;
+        }
+
+        /* ==========================
+           AUDIO PLAYER SECTION
+        ========================== */
+        .audio-box{
+            margin-bottom:25px;
+        }
+
+        .audio-box label{
+            display:block;
+            margin-bottom:10px;
+            font-weight:600;
+            color:#374151;
+        }
+
+        audio{
+            width:100%;
+        }
+
+        /* ==========================
+           TRANSCRIPT SECTION
+        ========================== */
+        .text-box label{
+            display:block;
+            margin-bottom:10px;
+            font-weight:600;
+            color:#374151;
+        }
+
+        textarea{
+            width:100%;
+            min-height:220px;
+            border:1px solid #d1d5db;
+            border-radius:12px;
+            padding:15px;
+            font-size:15px;
+            resize:vertical;
+            outline:none;
+            transition:.3s;
+        }
+
+        /* Highlight textarea when user clicks it */
+        textarea:focus{
+            border-color:#0d6efd;
+            box-shadow:0 0 0 4px rgba(13,110,253,.15);
+        }
+
+        /* ==========================
+           FOOTER
+        ========================== */
+        .footer{
+            text-align:center;
+            margin-top:25px;
+            color:#9ca3af;
+            font-size:13px;
+        }
+
+        /* ==========================
+           MOBILE RESPONSIVE DESIGN
+        ========================== */
+        @media(max-width:600px){
+
+            .container{
+                padding:20px;
+            }
+
+            /* Stack buttons vertically */
+            .buttons{
+                flex-direction:column;
+            }
+
+            button{
+                width:100%;
+            }
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <!-- ======================================
+         MAIN APPLICATION CONTAINER
+    ======================================= -->
+    <div class="container">
+
+        <!-- Application Header -->
+        <div class="header">
+
+            <!-- Microphone Icon -->
+            <div class="logo">🎤</div>
+
+            <!-- Application Title -->
+            <h1>Voice Recorder System</h1>
+
+            <!-- Short Description -->
+            <p>Professional Audio Recording & Speech Recognition</p>
+
+        </div>
+
+        <!-- Current Recording Status -->
+        <div class="status" id="status">
+            Ready to Record
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="buttons">
+
+            <!-- Starts recording -->
+            <button id="startBtn">
+                Start Recording
+            </button>
+
+            <!-- Stops recording -->
+            <button id="stopBtn" disabled>
+                Stop Recording
+            </button>
+
+        </div>
+
+        <!-- Audio Playback Section -->
+        <div class="audio-box">
+
+            <label>Recorded Audio</label>
+
+            <!-- Recorded audio plays here -->
+            <audio id="audioPlayer" controls></audio>
+
+        </div>
+
+        <!-- Speech To Text Section -->
+        <div class="text-box">
+
+            <label>Speech Transcript</label>
+
+            <!-- Speech recognition result -->
+            <textarea
+                id="transcript"
+                placeholder="Recognized speech will appear here..."
+            ></textarea>
+
+        </div>
+
+        <!-- Footer Information -->
+        <div class="footer">
+            Voice Recorder System © 2026 <span style="color: rgb(0, 180, 0);">Power By</span> <span style="font-weight: 600;">Helper Hut</span>
+        </div>
+
+    </div>
+
+    <!-- External JavaScript File -->
+    <script src="script.js"></script>
+
+</body>
+</html>
